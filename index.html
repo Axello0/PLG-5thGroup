@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>車車遊戲</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="車車遊戲 Canvas"></canvas>
+
+      <div id="hud" class="hud hidden">
+        <div class="hud__row">
+          <div>關卡：<span id="hudStage">1</span></div>
+          <div>距離：<span id="hudDistance">0</span> / <span id="hudFinish">0</span></div>
+          <div>時間：<span id="hudTime">0.00</span>s</div>
+          <div>難度：<span id="hudLevel">1</span></div>
+        </div>
+        <div class="hud__hint">W/S 加減速，A/D 轉向。撞到牆：GAME OVER。</div>
+      </div>
+
+      <div id="overlay" class="overlay">
+        <div class="card">
+          <h1 id="title">車車遊戲</h1>
+          <p id="subtitle">在指定時間內到達終點，且不能撞牆。</p>
+          <div class="controls">
+            <button id="btnStart" class="btn primary">開始遊戲</button>
+            <button id="btnRestart" class="btn hidden">重新開始</button>
+          </div>
+          <div class="meta">
+            <div id="resultLine" class="result hidden"></div>
+            <div class="tips">
+              <div>操作：W / A / S / D</div>
+              <div>目標：抵達終點（時間越快分數越高）</div>
+              <div>提示：難度會逐漸提升（速度更快、道路更窄、更彎）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="./game.js"></script>
+  </body>
+</html>
